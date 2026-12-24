@@ -328,6 +328,22 @@ describe('lib/util/args', () => {
       })
     })
 
+    it('converts numbers that print back as the same text', () => {
+      const options = toObject(['--env', 'a=1234,b=1.5,c=-5,d=0'])
+
+      expect(options.config.env).toStrictEqual({ a: 1234, b: 1.5, c: -5, d: 0 })
+    })
+
+    it('keeps the text of numeric values that a number cannot represent exactly', () => {
+      const options = toObject(['--env', 'version=1.10,id=1234567890123456789,sha=12e3'])
+
+      expect(options.config.env).toStrictEqual({
+        version: '1.10',
+        id: '1234567890123456789',
+        sha: '12e3',
+      })
+    })
+
     // https://github.com/cypress-io/cypress/issues/6810
     it('handles values that are arrays', () => {
       const options = toObject(['--env', 'foo="[bar1,bar2,bar3]"'])
