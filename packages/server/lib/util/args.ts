@@ -161,6 +161,12 @@ const JSONOrCoerce = (str: unknown): unknown => {
   // valid JSON? horray
   const parsed = tryJSONParse(str)
 
+  // coerce() only converts a number that prints back as the same text, so values
+  // like '1.10' or an id above MAX_SAFE_INTEGER are kept as the string that was passed
+  if (_.isNumber(parsed)) {
+    return coerce(str)
+  }
+
   if (parsed) {
     return parsed
   }
